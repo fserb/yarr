@@ -1,0 +1,44 @@
+#!/bin/bash
+set -euo pipefail
+IFS=$'\n\t'
+
+IMAGE=lenin.gum.ts.net:5000/yarr
+
+function build {
+  make host
+}
+
+function test {
+  go test -short -tags "sqlite_foreign_keys sqlite_json sqlite_fts5" ./...
+}
+
+function serve {
+  make serve
+}
+
+function docker {
+  env docker build "$@" -t fserb/yarr -f etc/dockerfile .
+  env docker tag fserb/yarr $IMAGE
+  env docker push $IMAGE
+}
+
+# Rebase main (the fork) onto the latest upstream master. Conflicts stop the rebase for a manual fix.
+function update {
+  git diff-index --quiet HEAD -- || {
+    echo "git is not clean"
+    exit 1
+  }
+  git fetch upstream
+  git branch -f upstream upstream/master
+  git switch main
+  git rebase refs/heads/upstream
+}
+
+function help {
+  echo "$0 <task> <args>"
+  echo "Tasks:"
+  compgen -A function | grep -v "^_" | cat -n
+}
+
+TIMEFORMAT="Task completed in %3lR"
+time "${@:-help}"

@@ -48,6 +48,7 @@ export interface Settings {
   refresh_rate: number;
   language: string;
   layout: string;
+  auto_mark_read: boolean;
 }
 
 export interface FeedStat {
@@ -144,4 +145,5 @@ export interface SettingsUpdateData {
   refresh_rate?: number;
   language?: string;
   layout?: string;
+  auto_mark_read?: boolean;
 }

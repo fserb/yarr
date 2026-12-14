@@ -44,6 +44,8 @@ func (s *PostgresStorage) GetSettings() model.Settings {
 			json.Unmarshal(val, &result.Language)
 		case "layout":
 			json.Unmarshal(val, &result.Layout)
+		case "auto_mark_read":
+			json.Unmarshal(val, &result.AutoMarkRead)
 		}
 	}
 	return result
@@ -104,6 +106,9 @@ func (s *PostgresStorage) UpdateSettings(params model.UpdateSettingsParams) bool
 	}
 	if params.Layout != nil {
 		errs = append(errs, update("layout", *params.Layout))
+	}
+	if params.AutoMarkRead != nil {
+		errs = append(errs, update("auto_mark_read", *params.AutoMarkRead))
 	}
 
 	for _, err := range errs {

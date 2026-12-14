@@ -348,7 +348,7 @@ export default function ColumnItemList({ settings, registry, itemList }: ColumnI
           />
         </div>
 
-        {settings.values.filter.value === "unread" && (
+        {settings.values.feed.value !== null && (
           <Tooltip label={t("mark_all_read")}>
             <button
               type="button"

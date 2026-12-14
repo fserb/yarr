@@ -294,8 +294,8 @@ func (s *PostgresStorage) FeedStats() []model.FeedStat {
 }
 
 var (
-	itemsKeepSize = 50
-	itemsKeepDays = 90
+	itemsKeepSize = 100
+	itemsKeepDays = 365 * 10
 )
 
 func (s *PostgresStorage) DeleteOldItems() {

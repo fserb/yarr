@@ -14,6 +14,7 @@ export interface KeyActions {
   showAll: () => void;
   showUnread: () => void;
   showStarred: () => void;
+  reload: () => void;
 }
 
 export function setupKeybindings(actionsRef: { current: KeyActions }) {
@@ -50,19 +51,21 @@ export function setupKeybindings(actionsRef: { current: KeyActions }) {
     showAll: () => actionsRef.current.showAll(),
     showUnread: () => actionsRef.current.showUnread(),
     showStarred: () => actionsRef.current.showStarred(),
+    reload: () => actionsRef.current.reload(),
   };
 
   const keybindings: Record<string, () => void> = {
     o: shortcutFunctions.openItemLink,
     i: shortcutFunctions.toggleReadability,
-    r: shortcutFunctions.toggleItemRead,
+    m: shortcutFunctions.toggleItemRead,
+    r: shortcutFunctions.reload,
     R: shortcutFunctions.markAllRead,
     s: shortcutFunctions.toggleItemStarred,
     "/": shortcutFunctions.focusSearch,
     j: shortcutFunctions.nextItem,
     k: shortcutFunctions.previousItem,
-    l: shortcutFunctions.nextFeed,
-    h: shortcutFunctions.previousFeed,
+    n: shortcutFunctions.nextFeed,
+    p: shortcutFunctions.previousFeed,
     f: shortcutFunctions.scrollForward,
     b: shortcutFunctions.scrollBackward,
     q: shortcutFunctions.closeItem,
@@ -79,8 +82,8 @@ export function setupKeybindings(actionsRef: { current: KeyActions }) {
     Slash: shortcutFunctions.focusSearch,
     KeyJ: shortcutFunctions.nextItem,
     KeyK: shortcutFunctions.previousItem,
-    KeyL: shortcutFunctions.nextFeed,
-    KeyH: shortcutFunctions.previousFeed,
+    KeyN: shortcutFunctions.nextFeed,
+    KeyP: shortcutFunctions.previousFeed,
     KeyF: shortcutFunctions.scrollForward,
     KeyB: shortcutFunctions.scrollBackward,
     KeyQ: shortcutFunctions.closeItem,

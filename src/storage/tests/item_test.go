@@ -336,25 +336,25 @@ func TestMarkItemsReadByFeed(t *testing.T) {
 }
 
 func TestDeleteOldItems(t *testing.T) {
-	t.Run("keeps at least 50 items", func(t *testing.T) {
+	t.Run("keeps at least 100 items", func(t *testing.T) {
 		dbtest(t, func(t *testing.T, db storage.Storage) {
 			synctest.Test(t, func(t *testing.T) {
 				feed := db.CreateFeed(model.CreateFeedParams{Title: "f", FeedLink: "http://f.xml"})
 				now := time.Now()
-				items := make([]model.Item, 100)
-				for i := range 100 {
+				items := make([]model.Item, 200)
+				for i := range 200 {
 					items[i] = model.Item{GUID: strconv.Itoa(i), FeedId: feed.Id, Date: now.Add(time.Duration(i) * time.Hour * 24)}
 				}
 				db.CreateItems(items)
 
-				// // Set 1 recent (latest), 99 old (100 days ago)
-				time.Sleep(100 * 24 * time.Hour)
-				db.CreateItems([]model.Item{items[99]})
+				// Set 1 recent (latest), 199 old (11 years ago)
+				time.Sleep(11 * 365 * 24 * time.Hour)
+				db.CreateItems([]model.Item{items[199]})
 
 				db.DeleteOldItems()
 				remaining := db.ListItems(model.ItemFilter{FeedID: &feed.Id}, 1000, false, false)
-				if len(remaining) != 50 {
-					t.Errorf("expected 50 items, have %d", len(remaining))
+				if len(remaining) != 100 {
+					t.Errorf("expected 100 items, have %d", len(remaining))
 				}
 			})
 		})
@@ -365,8 +365,8 @@ func TestDeleteOldItems(t *testing.T) {
 			synctest.Test(t, func(t *testing.T) {
 				feed := db.CreateFeed(model.CreateFeedParams{Title: "f", FeedLink: "http://f.xml"})
 				now := time.Now()
-				items := make([]model.Item, 100)
-				for i := range 100 {
+				items := make([]model.Item, 200)
+				for i := range 200 {
 					items[i] = model.Item{GUID: strconv.Itoa(i), FeedId: feed.Id, Date: now}
 				}
 				db.CreateItems(items)
@@ -378,8 +378,8 @@ func TestDeleteOldItems(t *testing.T) {
 
 				db.DeleteOldItems()
 				remaining := db.ListItems(model.ItemFilter{FeedID: &feed.Id}, 1000, false, false)
-				if len(remaining) != 100 {
-					t.Errorf("expected 100 items, have %d", len(remaining))
+				if len(remaining) != 200 {
+					t.Errorf("expected 200 items, have %d", len(remaining))
 				}
 			})
 		})
@@ -390,18 +390,18 @@ func TestDeleteOldItems(t *testing.T) {
 			synctest.Test(t, func(t *testing.T) {
 				feed := db.CreateFeed(model.CreateFeedParams{Title: "f", FeedLink: "http://f.xml"})
 				now := time.Now()
-				items := make([]model.Item, 100)
-				for i := range 100 {
+				items := make([]model.Item, 200)
+				for i := range 200 {
 					items[i] = model.Item{GUID: strconv.Itoa(i), FeedId: feed.Id, Date: now.Add(time.Duration(i) * time.Second)}
 				}
 				db.CreateItems(items)
 
-				// Set all to 100 days ago, except one recent
-				time.Sleep(100 * 24 * time.Hour)
-				db.CreateItems([]model.Item{items[99]})
+				// Set all to 11 years ago, except one recent
+				time.Sleep(11 * 365 * 24 * time.Hour)
+				db.CreateItems([]model.Item{items[199]})
 
-				// Star 10 old items that would otherwise be deleted (rn > 50 and old)
-				allItems := db.ListItems(model.ItemFilter{FeedID: &feed.Id}, 100, false, false)
+				// Star 10 old items that would otherwise be deleted (rn > 100 and old)
+				allItems := db.ListItems(model.ItemFilter{FeedID: &feed.Id}, 200, false, false)
 				for _, item := range allItems {
 					guid, _ := strconv.Atoi(item.GUID)
 					if guid < 10 {
@@ -411,10 +411,10 @@ func TestDeleteOldItems(t *testing.T) {
 
 				db.DeleteOldItems()
 
-				// 50 (limit) + 10 (starred) = 60 items should remain.
+				// 100 (limit) + 10 (starred) = 110 items should remain.
 				remaining := db.ListItems(model.ItemFilter{FeedID: &feed.Id}, 1000, false, false)
-				if len(remaining) != 60 {
-					t.Errorf("expected 60 items, have %d", len(remaining))
+				if len(remaining) != 110 {
+					t.Errorf("expected 110 items, have %d", len(remaining))
 				}
 			})
 		})

@@ -868,5 +868,45 @@
     "pt": "Falha ao carregar legibilidade",
     "zh": "阅读模式加载失败",
     "ru": "Не удалось загрузить читаемый режим"
+  },
+  "auto_mark_read": {
+    "en": "Auto mark as read",
+    "de": "Automatisch als gelesen markieren",
+    "fr": "Marquer comme lu automatiquement",
+    "es": "Marcar como leído automáticamente",
+    "ja": "自動的に既読にする",
+    "pt": "Marcar como lido automaticamente",
+    "zh": "自动标记为已读",
+    "ru": "Автоматически отмечать прочитанным"
+  },
+  "yes": {
+    "en": "Yes",
+    "de": "Ja",
+    "fr": "Oui",
+    "es": "Sí",
+    "ja": "はい",
+    "pt": "Sim",
+    "zh": "是",
+    "ru": "Да"
+  },
+  "no": {
+    "en": "No",
+    "de": "Nein",
+    "fr": "Non",
+    "es": "No",
+    "ja": "いいえ",
+    "pt": "Não",
+    "zh": "否",
+    "ru": "Нет"
+  },
+  "kb_reload": {
+    "en": "reload page",
+    "de": "Seite neu laden",
+    "fr": "recharger la page",
+    "es": "recargar la página",
+    "ja": "ページを再読み込み",
+    "pt": "recarregar a página",
+    "zh": "重新加载页面",
+    "ru": "перезагрузить страницу"
   }
 }

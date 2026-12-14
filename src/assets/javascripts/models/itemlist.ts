@@ -12,6 +12,7 @@ const ItemModel = createModel(
     selectedId: Signal<number | null>,
     setStatus: (id: number, status: ItemStatus) => void,
     registry: AppRegistry,
+    autoMarkRead: () => boolean,
     onError?: (err: Error, key: TranslationKey) => void,
   ) => {
     const details = signal<Item | null>(null);
@@ -40,7 +41,7 @@ const ItemModel = createModel(
 
         details.value = item;
 
-        if (item.status === "unread") {
+        if (item.status === "unread" && autoMarkRead()) {
           const [updateErr] = await to(api.items.update(item.id, { status: "read" }));
           if (selectedId.value !== item.id) return;
           if (updateErr) {
@@ -157,10 +158,9 @@ export const ItemListModel = createModel(
         onError?.(err, "fail_update_article");
         return false;
       }
-      items.value = [];
-      hasMore.value = false;
       selectedId.value = null;
       registry.refreshStats();
+      void load(true);
       return true;
     }
 
@@ -195,7 +195,13 @@ export const ItemListModel = createModel(
       return Boolean(list.length && selectedId.value !== list[list.length - 1].id);
     });
 
-    const item = new ItemModel(selectedId, setStatus, registry, onError);
+    const item = new ItemModel(
+      selectedId,
+      setStatus,
+      registry,
+      () => settings.values.auto_mark_read.peek(),
+      onError,
+    );
 
     let lastFeed: string | null | undefined;
     let lastFilter: string | undefined;

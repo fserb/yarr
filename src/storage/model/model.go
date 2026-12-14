@@ -171,6 +171,7 @@ type Settings struct {
 	RefreshRate     int64   `json:"refresh_rate"`
 	Language        string  `json:"language"`
 	Layout          string  `json:"layout"`
+	AutoMarkRead    bool    `json:"auto_mark_read"`
 }
 
 type UpdateSettingsParams struct {
@@ -185,6 +186,7 @@ type UpdateSettingsParams struct {
 	RefreshRate     *int64   `json:"refresh_rate"`
 	Language        *string  `json:"language"`
 	Layout          *string  `json:"layout"`
+	AutoMarkRead    *bool    `json:"auto_mark_read"`
 }
 
 func (s Settings) Map() map[string]any {
@@ -200,6 +202,7 @@ func (s Settings) Map() map[string]any {
 		"refresh_rate":      s.RefreshRate,
 		"language":          s.Language,
 		"layout":            s.Layout,
+		"auto_mark_read":    s.AutoMarkRead,
 	}
 }
 
@@ -216,6 +219,7 @@ func SettingsDefault() Settings {
 		RefreshRate:     0,
 		Language:        "en",
 		Layout:          "3column",
+		AutoMarkRead:    true,
 	}
 }
 

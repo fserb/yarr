@@ -84,6 +84,25 @@ export default function DropdownApp({
         ))}
       </div>
       <div className="c-dropdown-divider" />
+      <div className="c-dropdown-header" role="heading" aria-level={2}>
+        {t("auto_mark_read")}
+      </div>
+      <div className="d-flex">
+        {[true, false].map(on => (
+          <button
+            key={String(on)}
+            type="button"
+            className="c-dropdown-item flex-fill text-center"
+            aria-pressed={settings.values.auto_mark_read.value === on}
+            onClick={e => {
+              e.stopPropagation();
+              settings.update({ auto_mark_read: on });
+            }}>
+            {t(on ? "yes" : "no")}
+          </button>
+        ))}
+      </div>
+      <div className="c-dropdown-divider" />
       <button
         type="button"
         className="c-dropdown-item w-100 text-start d-flex gap-1"

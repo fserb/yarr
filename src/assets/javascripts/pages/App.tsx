@@ -93,7 +93,7 @@ export default function App() {
       const item = itemModel.details.value;
       if (item) itemModel.toggle(item, "unread");
     },
-    markAllRead: () => settings.values.filter.value === "unread" && itemList.markAllRead(),
+    markAllRead: () => itemList.markAllRead(),
     toggleItemStarred: () => {
       const item = itemModel.details.value;
       if (item) itemModel.toggle(item, "starred");
@@ -107,6 +107,7 @@ export default function App() {
     showAll: () => settings.update({ filter: "" }),
     showUnread: () => settings.update({ filter: "unread" }),
     showStarred: () => settings.update({ filter: "starred" }),
+    reload: () => window.location.reload(),
   };
 
   useEffect(() => setupKeybindings(keyActionsRef), []);

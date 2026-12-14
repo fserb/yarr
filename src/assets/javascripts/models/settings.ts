@@ -24,6 +24,7 @@ export const SettingsModel = createModel(
       refresh_rate: signal<number>(initial.refresh_rate || 0),
       language: signal<Lang>((initial.language as Lang) || "en"),
       layout: signal<Layout>((initial.layout as Layout) || '3column'),
+      auto_mark_read: signal<boolean>(initial.auto_mark_read ?? true),
     } satisfies Record<keyof SettingsUpdateData, Signal<unknown>>;
 
     const save = (data: SettingsUpdateData) => {

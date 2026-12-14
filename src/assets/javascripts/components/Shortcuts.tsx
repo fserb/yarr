@@ -32,7 +32,7 @@ export default function Shortcuts() {
         </div>
         <div className="d-flex py-1">
           <div className="w-25">
-            <kbd>l</kbd> <kbd>h</kbd>
+            <kbd>n</kbd> <kbd>p</kbd>
           </div>
           <div className="w-75">{t("kb_next_prev_feed")}</div>
         </div>
@@ -53,9 +53,15 @@ export default function Shortcuts() {
         </div>
         <div className="d-flex py-1">
           <div className="w-25">
-            <kbd>r</kbd>
+            <kbd>m</kbd>
           </div>
           <div className="w-75">{t("kb_mark_read")}</div>
+        </div>
+        <div className="d-flex py-1">
+          <div className="w-25">
+            <kbd>r</kbd>
+          </div>
+          <div className="w-75">{t("kb_reload")}</div>
         </div>
         <div className="d-flex py-1">
           <div className="w-25">
